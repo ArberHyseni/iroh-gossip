@@ -8,7 +8,7 @@ Follow the steps below to build and run the browser version of the chat app.
 
 ### Requirements
 
-To build the example, you need a Rust toolchain for `wasm32-unknown-unknown`, [`wasm-bindgen`](https://github.com/rustwasm/wasm-bindgen) and [`wasm-pack`](https://github.com/rustwasm/wasm-pack).
+We need the following dependencies:
 
 ```
 rustup target install wasm32-unknown-unknown
@@ -41,20 +41,11 @@ The frontend package has a `file:` dependency onto the Wasm package created by `
 Whenever you change something on the rust side, you need to rebuild the Wasm package with `npm run build:wasm` (or the `wasm-pack` command).
 Likely you will have to restart the Vite dev server afterwards, as the Wasm is not properly picked up by Vite's hot module reloader.
 
-### Building for production
+### Production build
 
-To build for production, run these commands:
+Run these commands:
 ```
 cd frontend
 npm run build:wasm:release
 npm run build
 ```
-
-You will find the output (HTML and assets) in the `frontend/dist` folder.
-
-The `build:wasm:release` command is an alias to `wasm-pack` in release mode. We also have a custom profile definition for the release build
-that includes optimizations to reduce the Wasm size (see [`.cargo/config.toml`](browser-wasm/.cargo/config.toml)).
-
-## Command-line app
-
-To run the CLI version of our chat app, simply run `cargo run` from this folder. It will print help text on how to create or join channels.
